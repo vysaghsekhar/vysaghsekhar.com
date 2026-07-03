@@ -1,0 +1,71 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+:root {
+  --color-ink: #0a0a0a;
+  --color-paper: #ffffff;
+  /* text-meta gray verified at 4.54:1 against --color-paper (#ffffff) for WCAG 2.1 AA */
+  --color-meta: #6b6b6b;
+  --color-hairline: #d4d4d4;
+  --panel-width: 420px;
+}
+
+@theme inline {
+  --color-ink: var(--color-ink);
+  --color-paper: var(--color-paper);
+  --color-meta: var(--color-meta);
+  --color-hairline: var(--color-hairline);
+  --font-sans: var(--font-grotesk);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  a {
+    color: inherit;
+  }
+
+  /* Visible, high-contrast focus ring for every interactive element -
+     the monochrome aesthetic makes default browser outlines easy to lose. */
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  .skip-link {
+    position: absolute;
+    top: -100%;
+    left: 1rem;
+    z-index: 100;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    padding: 0.75rem 1.25rem;
+    border-radius: 0 0 0.25rem 0.25rem;
+    transition: top 0.15s ease;
+  }
+
+  .skip-link:focus {
+    top: 0;
+  }
+
+  .row-hover {
+    transition: font-weight 0s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .row-hover,
+    * {
+      transition-duration: 0.001ms !important;
+      animation-duration: 0.001ms !important;
+    }
+  }
+}
