@@ -1,10 +1,11 @@
-import { ListRow } from "@/components/lists/ListRow";
+import { ListRow, type RowPreviewImage } from "@/components/lists/ListRow";
 
 interface DashedListItem {
   href: string;
   index: string;
   title: string;
   meta?: string;
+  previewImage?: RowPreviewImage;
 }
 
 export function DashedList({ items, label }: { items: DashedListItem[]; label: string }) {

@@ -27,6 +27,10 @@ export default function NotesIndexPage() {
           href: `/notes/${entry.frontmatter.slug}`,
           index: formatDate(entry.frontmatter.date),
           title: entry.frontmatter.title,
+          previewImage: {
+            src: `/images/notes/${entry.frontmatter.slug}.jpg`,
+            alt: "",
+          },
         }))}
       />
     </div>

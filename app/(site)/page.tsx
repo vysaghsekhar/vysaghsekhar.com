@@ -50,6 +50,10 @@ export default function HomePage() {
               href: `/notes/${entry.frontmatter.slug}`,
               index: String(i + 1).padStart(3, "0"),
               title: entry.frontmatter.title,
+              previewImage: {
+                src: `/images/notes/${entry.frontmatter.slug}.jpg`,
+                alt: "",
+              },
             }))}
           />
         ) : (
